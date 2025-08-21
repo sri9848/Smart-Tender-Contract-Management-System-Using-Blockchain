@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tender/Contract Management System Using Blockchain</title>
+    <link href="{% static 'default.css' %}" rel="stylesheet" type="text/css" media="screen" />
+    <script>
+        function validate() {
+            var x = document.forms["f1"]["username"].value.trim();
+            var y = document.forms["f1"]["password"].value.trim();
+            if (x === "") {
+                alert("Username must be entered");
+                document.forms["f1"]["username"].focus();
+                return false;
+            }
+            if (y === "") {
+                alert("Password must be entered");
+                document.forms["f1"]["password"].focus();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div id="wrapper">
+        <div id="header">
+            <div id="logo">
+                <h1 style="color: orange; font-size: 24px;">Smart Tender/Contract Management System Using Blockchain</h1>
+                <marquee><span style="color: pink; font-size: 16px;">Smart Tender/Contract Management System Using Blockchain</span></marquee>
+            </div>
+        </div>
+        
+        <div id="menu">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'TenderLogin' %}">Tender Officer Login</a></li>
+                <li><a href="{% url 'BidderLogin' %}">Bidder Login</a></li>
+                <li><a href="{% url 'Register' %}">New Bidder Signup Here</a></li>
+            </ul>
+        </div>
+        
+        <div class="entry">
+            <br><br><br>
+            <center><span style="color: white;">{{ data }}</span></center>
+            <br>
+            <center><span style="font-size: 18px; color: white;">Tender Login Screen</span></center>
+            
+            <form name="f1" method="post" action="{% url 'TenderLoginAction' %}" onsubmit="return validate()">
+                {% csrf_token %}
+                <br><br>
+                <table align="center" width="35%" class="notepad">
+                    <tr>
+                        <th align="left"><span style="color: white;">Username</span></th>
+                        <td>&nbsp;&nbsp;<input type="text" name="username" class="form-control"></td>
+                    </tr>
+                    <tr>
+                        <th align="left"><span style="color: white;">Password</span></th>
+                        <td>&nbsp;&nbsp;<input type="password" name="password" class="form-control"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><input type="submit" value="Login"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
